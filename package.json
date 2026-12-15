@@ -1,0 +1,50 @@
+{
+  "name": "@multi-indiegame/akashic-instance-storage-plugin",
+  "version": "1.0.0",
+  "description": "@akashic-extension/instance-storage を受け入れるための Akashic Engine 拡張（コンテンツ実行基盤側のプラグイン）",
+  "main": "lib/index.js",
+  "typings": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "package.json",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "rimraf ./lib",
+    "build": "npm run clean && tsc -p ./",
+    "format": "prettier --write .",
+    "version-packages": "changeset version && npm install --package-lock-only",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multi-indiegame/akashic-instance-storage-plugin.git"
+  },
+  "keywords": [
+    "akashic",
+    "akashic-extension"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@akashic-extension/instance-storage": "^1.0.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.2",
+    "prettier": "^3.9.6",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
